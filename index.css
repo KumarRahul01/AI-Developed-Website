@@ -1,0 +1,242 @@
+:root {
+    --bg-color: #050505;
+    --text-primary: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    z-index: 100;
+    transition: background-color 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+}
+
+nav.scrolled {
+    background-color: rgba(5, 5, 5, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem 4rem;
+}
+
+.nav-left {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-center {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-center a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0.6;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.nav-center a:hover {
+    opacity: 1;
+    color: #fff;
+}
+
+/* Buttons */
+.cta-button {
+    background-color: #ffffff;
+    color: #050505;
+    border: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+}
+
+.cta-button.large {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+}
+
+/* Layout */
+#scroll-container {
+    height: 400vh; /* Smooth scrolling height */
+}
+
+#sticky-viewport {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--bg-color); /* Fallback */
+}
+
+/* Background effects */
+.glow-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(5,5,5,0) 65%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Canvas */
+canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain; /* Prevents chair cutoff */
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Typography and Overlay */
+#text-overlays {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.text-step {
+    position: absolute;
+    top: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 450px;
+    will-change: opacity, transform;
+}
+
+.text-step.active {
+    opacity: 1;
+}
+
+.text-step h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    letter-spacing: -1px;
+}
+
+.text-step h2 {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+.text-step p {
+    font-size: 1.35rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Sequence Positions with gentle slide-in from bottom */
+#step-1 { 
+    left: 10%; 
+    transform: translateY(-40%); /* Starts slightly lower */
+}
+#step-1.active { transform: translateY(-50%); }
+
+#step-2 { 
+    top: 45%; 
+    left: 8%; 
+    max-width: 400px;
+    transform: translateY(-30%);
+} 
+#step-2.active { transform: translateY(-50%); }
+
+#step-3 { 
+    top: 45%; 
+    right: 8%; 
+    left: auto; 
+    max-width: 400px; 
+    text-align: right;
+    transform: translateY(-30%);
+}
+#step-3.active { transform: translateY(-50%); }
+
+#step-4 { 
+    top: 65%; 
+    left: 50%; 
+    transform: translate(-50%, -30%); 
+    text-align: center; 
+    max-width: 600px;
+}
+#step-4.active { transform: translate(-50%, -50%); }
+
+#step-5 { 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -40%); 
+    text-align: center; 
+    pointer-events: auto; /* Allow button click */
+}
+#step-5.active { transform: translate(-50%, -50%); }
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    nav { padding: 1.5rem 2rem; }
+    nav.scrolled { padding: 1rem 2rem; }
+    .nav-center { display: none; }
+    
+    .text-step h1 { font-size: 3rem; }
+    .text-step h2 { font-size: 2.2rem; }
+    .text-step p { font-size: 1.1rem; }
+    
+    #step-1 { left: 5%; }
+    #step-2 { left: 5%; top: 20%; transform: translateY(0%);}
+    #step-2.active { transform: translateY(0%); }
+    #step-3 { right: auto; left: 5%; top: 20%; text-align: left; transform: translateY(0%);}
+    #step-3.active { transform: translateY(0%); }
+}
